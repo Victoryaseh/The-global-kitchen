@@ -1,0 +1,111 @@
+// ============================================================
+// The Global Kitchen — MongoDB Queries
+// Run these in MongoDB Compass > Playground, or in mongosh
+// Connection: mongodb://localhost:27017/globalKitchen
+// ============================================================
+
+use('globalKitchen');
+
+// ─────────────────────────────────────────
+// 1. INSERT — Add sample recipes
+// ─────────────────────────────────────────
+db.recipes.insertMany([
+  {
+    title: "Jollof Rice",
+    ingredients: ["rice", "tomatoes", "onion", "scotch bonnet", "chicken stock"],
+    instructions: "Blend tomatoes and pepper. Fry the paste in oil, add stock, bring to a boil, then add washed rice. Cover and cook on low heat until done.",
+    cookingTime: 60,
+    difficulty: "Medium",
+    category: "West African",
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    title: "Spaghetti Carbonara",
+    ingredients: ["spaghetti", "eggs", "pancetta", "parmesan", "black pepper"],
+    instructions: "Cook pasta al dente. Fry pancetta until crispy. Mix eggs and cheese off heat. Combine everything quickly.",
+    cookingTime: 30,
+    difficulty: "Easy",
+    category: "Italian",
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    title: "Egusi Soup",
+    ingredients: ["egusi", "palm oil", "spinach", "stockfish", "crayfish", "onion"],
+    instructions: "Fry egusi in palm oil until fragrant. Add stock and protein. Simmer for 20 minutes. Add vegetables last.",
+    cookingTime: 90,
+    difficulty: "Hard",
+    category: "West African",
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    title: "Chicken Tikka Masala",
+    ingredients: ["chicken", "yoghurt", "tomatoes", "cream", "garam masala", "garlic", "ginger"],
+    instructions: "Marinate chicken in yoghurt and spices. Grill, then simmer in a creamy tomato sauce.",
+    cookingTime: 50,
+    difficulty: "Medium",
+    category: "Indian",
+    createdAt: new Date(),
+    updatedAt: new Date()
+  }
+]);
+
+
+// ─────────────────────────────────────────
+// 2. FIND ALL — Get every recipe
+// ─────────────────────────────────────────
+db.recipes.find({});
+
+
+// ─────────────────────────────────────────
+// 3. FILTER — Get recipes by category
+// ─────────────────────────────────────────
+db.recipes.find({ category: "West African" });
+
+
+// ─────────────────────────────────────────
+// 4. FIND ONE — Get a single recipe by ID
+//    Replace the id string with a real _id from your collection
+// ─────────────────────────────────────────
+// db.recipes.findOne({ _id: ObjectId("replace_with_real_id") });
+
+
+// ─────────────────────────────────────────
+// 5. UPDATE — Change a specific field (PATCH equivalent)
+//    Updates cookingTime of Jollof Rice
+// ─────────────────────────────────────────
+db.recipes.updateOne(
+  { title: "Jollof Rice" },
+  {
+    $set: {
+      cookingTime: 45,
+      updatedAt: new Date()
+    }
+  }
+);
+
+
+// ─────────────────────────────────────────
+// 6. VERIFY UPDATE — Confirm the change saved
+// ─────────────────────────────────────────
+db.recipes.findOne({ title: "Jollof Rice" });
+
+
+// ─────────────────────────────────────────
+// 7. DELETE — Remove a recipe by title
+// ─────────────────────────────────────────
+db.recipes.deleteOne({ title: "Spaghetti Carbonara" });
+
+
+// ─────────────────────────────────────────
+// 8. COUNT — How many recipes remain
+// ─────────────────────────────────────────
+db.recipes.countDocuments({});
+
+
+// ─────────────────────────────────────────
+// 9. INDEX CHECK — Confirm category index exists
+// ─────────────────────────────────────────
+db.recipes.getIndexes();
